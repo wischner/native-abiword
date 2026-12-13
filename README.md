@@ -30,10 +30,10 @@ your desktop through its X11 socket.
 `make update-native` moves it to the branch's newest commit. To build against
 your own checkout, pass `NATIVE_ROOT=/path/to/native`.
 
-OPEN LOOK builds and F5 sessions use `native-openlook-sdk:2`, built automatically
+OPEN LOOK builds and F5 sessions use `native-openlook-sdk:3`, built automatically
 from Native's `scripts/linux/openlook` Docker context when absent. It extends
-SDK `1.4.0` (OpenLook `v0.5.0`) with XView popup separator spacing that matches
-the desktop menu's blank half-button gaps and button caption fixes. To refresh
+SDK `1.7.0` with aligned OLGX buttons, XView popup separator spacing,
+button caption fixes and narrow text field scrolling fixes. To refresh
 Native, then rebuild and test the Debug application:
 
 ```sh
@@ -42,6 +42,9 @@ python3 -B scripts/build/platforms.py linux-openlook --mode debug
 ```
 
 Restart any running OPEN LOOK debug session after updating to load the new SDK.
+Window Maker uses `native-wmaker-sdk:1` from Native's `scripts/linux/wmaker`
+context, including its WINGs ownership and file filter fixes. Haiku builds use
+the latest published `wischner/gcc-x86_64-haiku` image.
 The OPEN LOOK toolbar and keyboard fixes are developed directly in `../native`.
 Until those changes are available in the cached dependency, test them with
 `NATIVE_ROOT="$PWD/../native" python3 -B scripts/build/platforms.py linux-openlook --mode debug`.
